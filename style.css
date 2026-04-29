@@ -1,0 +1,97 @@
+ *{
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+
+body {
+    background: linear-gradient(135deg, #e9f0fc 0%, #dee8f4 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    margin: 0;
+}
+
+.login-card {
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(0px);
+    box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.02);
+    transition: transform 0.2s ease;
+    border: none;
+}
+
+.login-card:hover {
+    transform: translateY(-2px);
+}
+
+.form-control:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.2);
+}
+
+.btn-login {
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: 40px;
+    transition: all 0.2s;
+}
+
+.btn-login:hover {
+    transform: scale(0.98);
+    filter: brightness(0.96);
+}
+
+.aux-link {
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.aux-link:hover {
+    text-decoration: underline;
+    color: #0a58ca !important;
+}
+
+.form-label {
+    font-weight: 500;
+    margin-bottom: 0.45rem;
+    font-size: 0.9rem;
+    color: #1e2a3e;
+}
+
+.login-form-group {
+    margin-bottom: 1.5rem;
+}
+
+.login-footer {
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    padding-top: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+.login-icon {
+    background-color: #eef2ff;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 60px;
+    margin-bottom: 0.75rem;
+}
+
+@media (max-width: 576px) {
+    body {
+        padding: 1rem;
+    }
+    .login-card {
+        border-radius: 24px;
+    }
+    .btn-login {
+        padding: 0.6rem 0.8rem;
+    }
+}
