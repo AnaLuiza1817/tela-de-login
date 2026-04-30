@@ -1,37 +1,49 @@
-document.addEventListener('DOMContentLoaded', function() {
-    
-    const form = document.querySelector('form');
-    
-    if (form) {
-        form.addEventListener('submit', function(event) {
-            event.preventDefault(); 
-            
-            const email = document.getElementById('emailInput').value.trim();
-            const senha = document.getElementById('passwordInput').value.trim();
-            if (email === "" || senha === "") {
-                alert("Por favor, preencha os campos de e-mail e senha.\n(Simulação - apenas front-end estático)");
-            } else {
-                alert(`Login simulado bem-sucedido!\nBem-vindo(a): ${email}\n(A tela é apenas estática - sem backend).`);
-            }
-        });
-    }
-    
-    // === LINK "ESQUECI MINHA SENHA" ===
-    const forgotLink = document.getElementById('forgotPasswordLink');
-    
-    if (forgotLink) {
-        forgotLink.addEventListener('click', function(e) {
-            e.preventDefault();
-            alert(" Link ilustrativo: 'Esqueci minha senha' — em um sistema real, você receberia instruções por e-mail.\n(Ambiente estático com Bootstrap)");
-        });
-    }
-    const createLink = document.getElementById('createAccountLink');
-    
-    if (createLink) {
-        createLink.addEventListener('click', function(e) {
-            e.preventDefault();
-            alert("📝 'Criar nova conta' — fluxo de registro demonstrativo.\nEsta é uma interface visual estática, sem backend.");
-        });
-    }
-    
-});
+let cadastro = false;
+
+function atualizarTela() {
+	document.getElementById("titulo").innerText = cadastro ? "Cadastro" : "Login";
+	document.querySelector("button").innerText = cadastro ? "Cadastrar" : "Entrar";
+	document.getElementById("toggle").innerText = cadastro
+		? "Já tem conta? Faça Login!"
+		: "Não tem conta? Cadastre-se!";
+	document.getElementById("mensagem").innerHTML = "";
+}
+
+document.getElementById("toggle").onclick = () => {
+	cadastro = !cadastro;
+	atualizarTela();
+};
+
+atualizarTela();
+
+document.getElementById("form-login").onsubmit = (e) => {
+	e.preventDefault();
+	let email = document.getElementById("email").value;
+	let senha = document.getElementById("senha").value;
+	let mensagem = document.getElementById("mensagem");
+	mensagem.innerHTML = "";
+
+	if (!email.includes("@") || !email.includes(".")) {
+		mensagem.innerHTML = "<div class='erro'><p>Email Inválido!</p></div>";
+		return;
+	}
+	if (senha.length < 4) {
+		mensagem.innerHTML = "<div class='erro'><p>Senha muito curta!</p></div>";
+		return;
+	}
+
+	if (cadastro) {
+		localStorage.setItem(email, senha);
+		mensagem.innerHTML = "<div class='sucesso'><p>Cadastrado com sucesso!</p></div>";
+	} else {
+		let salva = localStorage.getItem(email);
+		if (salva === senha) {
+			mensagem.innerHTML = "<div class='sucesso'><p>Login com sucesso!</p></div>";
+		} else {
+			mensagem.innerHTML = "<div class='erro'><p>Dados Incorretos!</p></div>";
+		}
+	}
+	document.getElementById("form-login").reset();
+};
+mensagem.innerHTML = "<div class='erro'><p>Dados Incorretos!</p></div>";
+document.getElementById("form-login").reset();
